@@ -8,7 +8,6 @@ dotenv.config({
 
 import express, { type Express } from "express";
 import cors from "cors";
-import connectPgSimple from "connect-pg-simple";
 import pinoHttp from "pino-http";
 import session from "express-session";
 // Dynamically load routes so we can use the real database when it is configured.
@@ -89,19 +88,9 @@ app.use(
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
 
-const PgSessionStore = connectPgSimple(session);
-const sessionStore = isProduction
-  ? new PgSessionStore({
-      conString: databaseUrl,
-      createTableIfMissing: true,
-      tableName: "user_sessions",
-    })
-  : undefined;
-
 app.use(
   session({
     secret:            sessionSecret,
-    store:             sessionStore,
     resave:            false,
     saveUninitialized: false,
     name:              "mgm.sid",        // non-default cookie name
