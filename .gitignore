@@ -1,0 +1,10 @@
+node_modules/
+**/node_modules/
+**/dist/
+**/.env
+**/.env.*
+!**/.env.example
+*.log
+cookies.txt
+temp_upload_test.bin
+tmp_test.bin

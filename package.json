@@ -1,0 +1,18 @@
+{
+  "private": true,
+  "name": "@workspace/root",
+  "version": "0.0.0",
+  "packageManager": "pnpm@11.9.0",
+  "workspaces": [
+    "artifacts/malnad-granite",
+    "artifacts/api-server",
+    "lib/api-spec",
+    "lib/api-client-react",
+    "lib/api-zod",
+    "lib/db"
+  ],
+  "devDependencies": {
+    "orval": "^8.9.1",
+    "typescript": "^5.6.0"
+  }
+}
