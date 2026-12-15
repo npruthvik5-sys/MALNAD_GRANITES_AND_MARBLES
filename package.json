@@ -13,7 +13,7 @@
     "lib/db"
   ],
   "scripts": {
-    "build:vercel": "pnpm --filter @workspace/malnad-granite build && pnpm exec esbuild artifacts/api-server/src/app.ts --bundle --platform=node --format=esm --target=node22 --alias:@workspace/api-zod=./lib/api-zod/src/index.ts --alias:@workspace/db=./lib/db/src/index.ts --external:pino --external:pino-http --external:pino-pretty --outfile=artifacts/api-server/dist/app.mjs"
+    "build:vercel": "pnpm --filter @workspace/malnad-granite build && pnpm exec esbuild artifacts/api-server/src/app.ts --bundle --platform=node --format=esm --target=node22 --alias:@workspace/api-zod=./lib/api-zod/src/index.ts --alias:@workspace/db=./lib/db/src/index.ts --external:dotenv --external:pino --external:pino-http --external:pino-pretty --outfile=artifacts/api-server/dist/app.mjs"
   },
   "devDependencies": {
     "esbuild": "^0.28.2",
