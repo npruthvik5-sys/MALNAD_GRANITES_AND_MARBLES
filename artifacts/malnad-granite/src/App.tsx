@@ -32,7 +32,6 @@ function ScrollToTop() {
   const [location] = useLocation();
 
   useEffect(() => {
-    const previousScrollRestoration = window.history.scrollRestoration;
     window.history.scrollRestoration = "manual";
 
     const scrollToTop = () => {
@@ -65,7 +64,6 @@ function ScrollToTop() {
       window.removeEventListener("hashchange", scrollToTop);
       window.removeEventListener("load", scrollToTop);
       window.removeEventListener("pageshow", scrollToTop);
-      window.history.scrollRestoration = previousScrollRestoration;
     };
   }, [location]);
 

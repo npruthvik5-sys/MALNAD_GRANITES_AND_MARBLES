@@ -172,7 +172,13 @@ export default function Home() {
             ].map((cat, index) => (
               <Link
                 key={cat.name}
-                href={`/products?category=${cat.name}`}
+                href={`/products?category=${encodeURIComponent(cat.name)}`}
+                onClick={() => {
+                  window.history.scrollRestoration = "manual";
+                  window.scrollTo({ top: 0, left: 0, behavior: "instant" });
+                  document.documentElement.scrollTop = 0;
+                  document.body.scrollTop = 0;
+                }}
                 className={index === 2 ? "col-span-2 w-1/2 mx-auto sm:col-span-1 sm:w-auto" : ""}
               >
                 <div className="bg-card border border-border rounded-lg p-6 hover:border-primary hover:shadow-md transition-all group cursor-pointer">

@@ -3,6 +3,19 @@
 //  Plain Vanilla JavaScript + Fetch API
 // ============================================================
 
+/* ---- Global scroll behavior ---- */
+if ('scrollRestoration' in window.history) {
+  window.history.scrollRestoration = 'manual';
+}
+
+function scrollPageToTop() {
+  window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
+  document.documentElement.scrollTop = 0;
+  document.body.scrollTop = 0;
+}
+
+window.scrollToTop = scrollPageToTop;
+
 /* ---- Year in footer ---- */
 document.getElementById('year').textContent = new Date().getFullYear();
 
@@ -118,6 +131,10 @@ const App = {
 
   async route() {
     const routeVersion = ++this.routeVersion;
+    scrollPageToTop();
+    requestAnimationFrame(scrollPageToTop);
+    setTimeout(scrollPageToTop, 50);
+    setTimeout(scrollPageToTop, 150);
     const { parts, params } = this.getHash();
     const p0 = parts[0] || '';
     const p1 = parts[1] || '';
@@ -160,7 +177,10 @@ const App = {
 };
 
 window.addEventListener('hashchange', () => App.route());
-window.addEventListener('load', () => App.route());
+window.addEventListener('load', () => {
+  scrollPageToTop();
+  App.route();
+});
 
 // ============================================================
 //  HELPERS
