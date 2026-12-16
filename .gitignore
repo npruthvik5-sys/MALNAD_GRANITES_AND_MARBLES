@@ -8,3 +8,4 @@ node_modules/
 cookies.txt
 temp_upload_test.bin
 tmp_test.bin
+.vercel

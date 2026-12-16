@@ -35,7 +35,7 @@ The root `.gitignore` excludes local environment files and generated files. Neve
 1. In Render, choose **New → Blueprint**, select the GitHub repository, and apply `render.yaml`.
 2. Set the prompted values:
    - `ADMIN_PASSWORD`: a strong, unique admin password.
-   - `DATABASE_URL`: the Supabase PostgreSQL connection string.
+   - `DATABASE_URL`: use Supabase's **Session pooler** connection string (port `5432`), not the direct database host. In Supabase, open **Project Settings → Database → Connection string → Session pooler** and copy the URI. The direct host can resolve to an IPv6 address that this Render service cannot reach. URL-encode special characters in the database password.
    - `SUPABASE_URL` and `SUPABASE_SERVICE_ROLE_KEY`: the Supabase project credentials.
    - `PRIVATE_OBJECT_DIR`: the name of the private Storage bucket from step 2.
 3. Wait for the build and deploy to finish. Copy the API's public URL from Render.
