@@ -11,7 +11,14 @@ if (!process.env.DATABASE_URL) {
   );
 }
 
-export const pool = new Pool({ connectionString: process.env.DATABASE_URL });
+const dbUrl = new URL(process.env.DATABASE_URL);
+
+console.log("DATABASE HOST:", dbUrl.hostname);
+console.log("DATABASE PORT:", dbUrl.port);
+
+export const pool = new Pool({
+  connectionString: process.env.DATABASE_URL,
+});
 export const db = drizzle(pool, { schema });
 
 export async function verifyDatabaseReady(): Promise<void> {
