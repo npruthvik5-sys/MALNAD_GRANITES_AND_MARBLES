@@ -1,6 +1,5 @@
 import dotenv from "dotenv";
 import { fileURLToPath } from "node:url";
-import path from "node:path";
 
 dotenv.config({
   path: fileURLToPath(new URL("../.env", import.meta.url)),
@@ -115,22 +114,5 @@ app.use((_req, res, next) => {
 });
 
 app.use("/api", router);
-
-if (isProduction) {
-  const frontendDist = fileURLToPath(
-    new URL("../../malnad-granite/dist/public/", import.meta.url),
-  );
-  app.use(express.static(frontendDist));
-  app.get("*", (req, res, next) => {
-    if (req.path === "/api" || req.path.startsWith("/api/")) {
-      next();
-      return;
-    }
-
-    res.sendFile(path.join(frontendDist, "index.html"), (error) => {
-      if (error) next(error);
-    });
-  });
-}
 
 export default app;

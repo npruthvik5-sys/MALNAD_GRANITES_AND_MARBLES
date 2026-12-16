@@ -3,7 +3,7 @@ services:
     name: malnad-granite
     runtime: node
     region: singapore
-    buildCommand: corepack enable && pnpm install --frozen-lockfile --prod=false && pnpm --filter @workspace/malnad-granite build && pnpm --filter @workspace/api-server exec tsc --noEmit -p tsconfig.json
+    buildCommand: corepack enable && pnpm install --frozen-lockfile --prod=false && pnpm --filter @workspace/api-server exec tsc --noEmit -p tsconfig.json
     startCommand: pnpm --filter @workspace/api-server start
     healthCheckPath: /api/healthz
     envVars:
@@ -22,4 +22,6 @@ services:
       - key: SUPABASE_SERVICE_ROLE_KEY
         sync: false
       - key: PRIVATE_OBJECT_DIR
+        sync: false
+      - key: FRONTEND_URL
         sync: false

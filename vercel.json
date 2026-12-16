@@ -1,9 +1,12 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
-  "buildCommand": "pnpm build:vercel",
+  "buildCommand": "pnpm --filter @workspace/malnad-granite build",
   "outputDirectory": "artifacts/malnad-granite/dist/public",
   "installCommand": "corepack enable && pnpm install --frozen-lockfile",
   "rewrites": [
-    { "source": "/api/(.*)", "destination": "/api/index" }
+    {
+      "source": "/api/:path*",
+      "destination": "https://malnad-granite.onrender.com/api/:path*"
+    }
   ]
 }
