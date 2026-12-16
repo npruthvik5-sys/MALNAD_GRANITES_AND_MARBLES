@@ -6,7 +6,8 @@
   "rewrites": [
     {
       "source": "/api/:path*",
-      "destination": "https://malnad-granite-api.onrender.com/api/:path*"
+      "destination": "https://malnad-granites-and-marbles-1.onrender.com/api/:path*"
     }
   ]
 }
+
