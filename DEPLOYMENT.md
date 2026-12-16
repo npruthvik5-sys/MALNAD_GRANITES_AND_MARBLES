@@ -44,8 +44,8 @@ Render supplies `PORT` and a generated `SESSION_SECRET`. The API refuses mock-da
 
 ## 4. Deploy the frontend on Vercel
 
-1. Import the same GitHub repository into Vercel, using the repository root as the project root.
-2. The root `vercel.json` builds only the frontend and rewrites `/api/*` to `https://malnad-granite.onrender.com/api/*`.
+1. Import the same GitHub repository into Vercel and select `artifacts/malnad-granite` as the project's root directory.
+2. Its `vercel.json` builds only the frontend and rewrites `/api/*` to `https://malnad-granite.onrender.com/api/*`.
 3. If Render gives the API a different URL, update the destination in `vercel.json` to that exact URL, then push the change and redeploy Vercel.
 4. After Vercel deploys, copy its production URL and set `FRONTEND_URL` in the Render service's Environment settings to that exact origin (for example, `https://your-store.vercel.app`). If Render asks for this value before the frontend exists, enter a temporary value and replace it with the Vercel URL afterward. Save to restart the API.
 
