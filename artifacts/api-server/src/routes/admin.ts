@@ -13,7 +13,7 @@ if (!ADMIN_PASSWORD) {
 // Track failed attempts per IP: { ip -> { count, lockedUntil } }
 const loginAttempts = new Map<string, { count: number; lockedUntil: number }>();
 
-const MAX_ATTEMPTS  = 5;           // lockout after 5 wrong passwords
+const MAX_ATTEMPTS  = 4;           // lockout after 4 wrong passwords
 const LOCKOUT_MS    = 15 * 60 * 1000; // 15 minutes
 const ATTEMPT_RESET = 10 * 60 * 1000; // reset counter after 10 min of no attempts
 

@@ -8,7 +8,7 @@ if (!ADMIN_PASSWORD) {
   throw new Error("ADMIN_PASSWORD environment variable must be set before starting the server.");
 }
 
-const MAX_ATTEMPTS  = 5;
+const MAX_ATTEMPTS  = 4;
 const LOCKOUT_MS    = 15 * 60 * 1000;
 const ATTEMPT_RESET = 10 * 60 * 1000;
 
