@@ -189,6 +189,24 @@ router.put("/storage/uploads/*", async (req: Request<{ 0?: string | string[] }>,
   });
 });
 
+router.put("/storage/objects/uploads/:id", async (req: Request, res) => {
+  const normalizedPath = `/objects/uploads/${req.params.id}`;
+  const chunks: Buffer[] = [];
+  req.on("data", (chunk) => chunks.push(Buffer.from(chunk)));
+  req.on("end", () => {
+    const buffer = Buffer.concat(chunks);
+    if (buffer.length === 0) {
+      res.status(400).json({ error: "Empty upload body" });
+      return;
+    }
+    uploadedFiles.set(normalizedPath, buffer);
+    res.sendStatus(200);
+  });
+  req.on("error", () => {
+    res.status(500).json({ error: "Failed to receive upload." });
+  });
+});
+
 router.get("/storage/*", (req: Request<{ 0?: string | string[] }>, res) => {
   const raw = req.params[0];
   const filePath = Array.isArray(raw) ? raw.join("/") : raw;

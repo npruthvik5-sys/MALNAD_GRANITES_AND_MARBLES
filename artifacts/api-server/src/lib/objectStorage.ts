@@ -86,7 +86,7 @@ export class ObjectStorageService {
     const dir =
       process.env.PRIVATE_OBJECT_DIR ||
       process.env.SUPABASE_PRIVATE_BUCKET ||
-      "";
+      (this.isSupabaseStorageEnabled() ? "product-images" : "");
     if (!dir) {
       throw new Error(
         "PRIVATE_OBJECT_DIR not set. Create a bucket in 'Object Storage' " +
@@ -227,11 +227,6 @@ export class ObjectStorageService {
     const { bucketName, objectName } = parseObjectPath(fullPath);
 
     if (this.isSupabaseStorageEnabled()) {
-      const storage = supabaseClient!.storage.from(bucketName);
-      const existsResult = await storage.exists(objectName);
-      if (existsResult.error || !existsResult.data) {
-        throw new ObjectNotFoundError();
-      }
       return { bucketName, objectName };
     }
 

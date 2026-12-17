@@ -59,9 +59,9 @@ router.post("/storage/uploads/request-url", async (req: Request, res: Response) 
  * These are unconditionally public — no authentication or ACL checks.
  * IMPORTANT: Always provide this endpoint when object storage is set up.
  */
-router.get("/storage/public-objects/*filePath", async (req: Request, res: Response) => {
+router.get(/^\/storage\/public-objects\/(.+)$/, async (req: Request, res: Response) => {
   try {
-    const raw = req.params.filePath;
+    const raw = req.params[0];
     const filePath = Array.isArray(raw) ? raw.join("/") : raw;
     const file = await objectStorageService.searchPublicObject(filePath);
     if (!file) {
@@ -87,7 +87,7 @@ router.get("/storage/public-objects/*filePath", async (req: Request, res: Respon
 });
 
 router.put(
-  "/storage/objects/*path",
+  "/storage/objects/uploads/:id",
   express.raw({ type: "*/*", limit: "20mb" }),
   async (req: Request, res: Response) => {
     if (!req.session?.isAdmin) {
@@ -96,7 +96,35 @@ router.put(
     }
 
     try {
-      const raw = req.params.path;
+      const objectPath = `/objects/uploads/${req.params.id}`;
+      const contentType = req.headers["content-type"] as string | undefined;
+      const body = req.body as Buffer | Uint8Array;
+
+      if (!body || body.length === 0) {
+        res.status(400).json({ error: "Empty upload body" });
+        return;
+      }
+
+      await objectStorageService.uploadObject(objectPath, body, contentType);
+      res.status(200).end();
+    } catch (error) {
+      req.log.error({ err: error }, "Error uploading object");
+      res.status(500).json({ error: "Failed to upload object" });
+    }
+  },
+);
+
+router.put(
+  /^\/storage\/objects\/(.+)$/,
+  express.raw({ type: "*/*", limit: "20mb" }),
+  async (req: Request, res: Response) => {
+    if (!req.session?.isAdmin) {
+      res.status(401).json({ error: "Unauthorized" });
+      return;
+    }
+
+    try {
+      const raw = req.params[0];
       const wildcardPath = Array.isArray(raw) ? raw.join("/") : raw;
       const objectPath = `/objects/${wildcardPath}`;
       const contentType = req.headers["content-type"] as string | undefined;
@@ -123,9 +151,9 @@ router.put(
  * These are served from a separate path from /public-objects and can optionally
  * be protected with authentication or ACL checks based on the use case.
  */
-router.get("/storage/objects/*path", async (req: Request, res: Response) => {
+router.get(/^\/storage\/objects\/(.+)$/, async (req: Request, res: Response) => {
   try {
-    const raw = req.params.path;
+    const raw = req.params[0];
     const wildcardPath = Array.isArray(raw) ? raw.join("/") : raw;
     const objectPath = `/objects/${wildcardPath}`;
     const objectFile = await objectStorageService.getObjectEntityFile(objectPath);
