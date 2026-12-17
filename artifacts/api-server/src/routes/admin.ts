@@ -4,7 +4,7 @@ import { AdminLoginBody } from "@workspace/api-zod";
 const router: IRouter = Router();
 
 // ── Security: require explicit env var, no insecure default ──
-const ADMIN_PASSWORD = process.env.ADMIN_PASSWORD;
+const ADMIN_PASSWORD = process.env.ADMIN_PASSWORD?.trim();
 if (!ADMIN_PASSWORD) {
   throw new Error("ADMIN_PASSWORD environment variable must be set before starting the server.");
 }

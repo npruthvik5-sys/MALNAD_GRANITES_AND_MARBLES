@@ -48,7 +48,7 @@ const API = {
   async request(method, path, body) {
     const opts = {
       method,
-      credentials: 'same-origin',
+      credentials: 'include',
       headers: {},
     };
     if (body) {
@@ -508,17 +508,18 @@ const Pages = {
       e.preventDefault();
       const btn = document.getElementById('login-btn');
       const errDiv = document.getElementById('login-error');
+      const passwordInput = document.getElementById('password');
       btn.textContent = 'Signing in…';
       btn.disabled = true;
       errDiv.style.display = 'none';
       try {
-        await API.post('/admin/login', { password: document.getElementById('password').value });
+        await API.post('/admin/login', { password: passwordInput.value.trim() });
         if (!App.isCurrentRoute(routeVersion)) return;
         Toast.show('Welcome back!', 'success');
         window.location.hash = '#/admin';
       } catch (err) {
         if (!App.isCurrentRoute(routeVersion)) return;
-        errDiv.textContent = 'Incorrect password. Please try again.';
+        errDiv.textContent = err?.message || 'Incorrect password. Please try again.';
         errDiv.style.display = 'block';
         btn.textContent = 'Sign In';
         btn.disabled = false;

@@ -9,6 +9,8 @@ import express, { type Express } from "express";
 import cors from "cors";
 import pinoHttp from "pino-http";
 import session from "express-session";
+import pg from "pg";
+import connectPgSimple from "connect-pg-simple";
 // Dynamically load routes so we can use the real database when it is configured.
 let router;
 const useMockDatabase = process.env.USE_MOCK_DB === "true";
@@ -27,18 +29,20 @@ declare module "express-session" {
 }
 
 const isProduction = process.env.NODE_ENV === "production";
-const frontendOrigin =
+const frontendOrigins = (
   process.env.FRONTEND_URL ||
-  process.env.RENDER_EXTERNAL_URL ||
-  process.env.CLIENT_URL ||
-  "http://localhost:4173";
+  "https://malnad-granites-and-marbles.vercel.app"
+)
+  .split(",")
+  .map((origin) => origin.trim().replace(/\/$/, ""));
+
 const allowedOrigins = new Set([
-  frontendOrigin,
+  ...frontendOrigins,
   "http://localhost:4173",
   "http://localhost:5173",
   "http://127.0.0.1:4173",
   "http://127.0.0.1:5173",
-].filter(Boolean));
+]);
 
 const databaseUrl = process.env.DATABASE_URL;
 if (isProduction && !databaseUrl) {
@@ -87,11 +91,21 @@ app.use(
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
 
+const PgSessionStore = connectPgSimple(session);
+const sessionStore = databaseUrl
+  ? new PgSessionStore({
+      pool: new pg.Pool({ connectionString: databaseUrl }),
+      tableName: "session",
+      createTableIfMissing: true,
+    })
+  : undefined;
+
 app.use(
   session({
     secret:            sessionSecret,
     resave:            false,
     saveUninitialized: false,
+    store:             sessionStore,
     name:              "mgm.sid",        // non-default cookie name
     cookie: {
       secure:   isProduction,
