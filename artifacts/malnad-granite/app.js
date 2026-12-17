@@ -832,7 +832,7 @@ const Pages = {
         Toast.show('Image uploaded!', 'success');
       } catch (err) {
         if (!App.isCurrentRoute(routeVersion)) return;
-        uploadProg.textContent = 'Upload failed. Try again.';
+        uploadProg.textContent = err?.message || 'Upload failed. Try again.';
         uploadHint.style.display = 'block';
         Toast.show('Image upload failed', 'error');
       }

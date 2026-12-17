@@ -46,7 +46,9 @@ router.post("/storage/uploads/request-url", async (req: Request, res: Response) 
     );
   } catch (error) {
     req.log.error({ err: error }, "Error generating upload URL");
-    res.status(500).json({ error: "Failed to generate upload URL" });
+    const message =
+      error instanceof Error ? error.message : "Failed to generate upload URL";
+    res.status(500).json({ error: message });
   }
 });
 

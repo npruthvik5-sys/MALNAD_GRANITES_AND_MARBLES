@@ -83,7 +83,10 @@ export class ObjectStorageService {
   }
 
   getPrivateObjectDir(): string {
-    const dir = process.env.PRIVATE_OBJECT_DIR || "";
+    const dir =
+      process.env.PRIVATE_OBJECT_DIR ||
+      process.env.SUPABASE_PRIVATE_BUCKET ||
+      "";
     if (!dir) {
       throw new Error(
         "PRIVATE_OBJECT_DIR not set. Create a bucket in 'Object Storage' " +

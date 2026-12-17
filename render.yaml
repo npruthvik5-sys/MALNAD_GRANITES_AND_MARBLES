@@ -23,5 +23,7 @@ services:
         sync: false
       - key: PRIVATE_OBJECT_DIR
         sync: false
+      - key: SUPABASE_PRIVATE_BUCKET
+        sync: false
       - key: FRONTEND_URL
         sync: false
